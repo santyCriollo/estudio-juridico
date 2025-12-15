@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bufete legal de Santiago Sebastian Criollo Pilco. Servicios en derecho civil, penal, tránsito, cobranza y mediación en Ecuador. Consulta profesional y ética.">
+    <meta name="keywords" content="abogado Ecuador, derecho civil, penal, tránsito, mediación, Píllaro">
+    <title>Bufete Jurídico Santiago Sebastian Criollo Pilco - Servicios Legales en Ecuador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Georgia', serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background-color: #002244; color: white; padding: 30px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .hero { 
+            background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center; padding: 120px 20px; text-align: center; color: white; position: relative; 
+        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 34, 68, 0.8); }
+        .hero > * { position: relative; z-index: 1; }
+        .hero h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3em; margin-bottom: 20px; }
+        .hero .subtitulo { font-size: 1.1em; margin-bottom: 30px; }
+        .hero .subtitulo i { margin: 0 10px; color: #ffd700; }
+        .hero img { border: 5px solid white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); max-width: 200px; margin-top: 20px; }
+        .contacto { font-weight: bold; margin-top: 20px; font-family: 'Arial', sans-serif; }
+        .section { padding: 40px; max-width: 1200px; margin: 0 auto; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .section h2 { text-align: center; color: #002244; border-bottom: 2px solid #004080; padding-bottom: 10px; }
+        .about, .experience, .testimonials { display: flex; flex-wrap: wrap; justify-content: space-around; }
+        .about-item, .exp-item, .test-item { width: 45%; margin: 10px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
+        .areas { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px; max-width: 1200px; margin: 0 auto; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .area-btn { background-color: #004080; color: white; padding: 20px; margin: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; width: 250px; text-align: center; transition: background-color 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2); cursor: pointer; font-family: 'Arial', sans-serif; }
+        .area-btn:hover { background-color: #002244; transform: translateY(-2px); }
+        footer { background-color: #002244; color: white; text-align: center; padding: 30px; font-family: 'Arial', sans-serif; }
+        .footer-content { display: flex; flex-wrap: wrap; justify-content: space-around; }
+        .footer-section { width: 30%; margin: 10px; }
+        .seal { text-align: center; margin-top: 20px; font-size: 0.8em; color: #ddd; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: white; margin: 5% auto; padding: 30px; border-radius: 15px; width: 90%; max-width: 700px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); border: 2px solid #004080; }
+        .modal-header { font-size: 1.8em; margin-bottom: 20px; text-align: center; color: #002244; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        .modal-body { margin-bottom: 20px; }
+        .intro { font-style: italic; margin-bottom: 15px; color: #555; }
+        .services { list-style: none; padding: 0; }
+        .services li { margin: 10px 0; padding: 10px; background-color: #f9f9f9; border-left: 5px solid #004080; }
+        .services li i { margin-right: 10px; color: #004080; }
+        .benefits { background-color: #e9f4ff; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .benefits h4 { margin-top: 0; color: #002244; }
+        .testimonial { font-size: 0.9em; color: #777; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px; }
+        .agendar-btn { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 15px; font-family: 'Arial', sans-serif; }
+        .agendar-btn:hover { background-color: #218838; }
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: black; }
+        .privacy { font-size: 0.8em; color: #777; margin-top: 20px; }
+        @media (max-width: 768px) { .area-btn { width: 100%; } .hero h1 { font-size: 2.5em; } .hero { padding: 80px 20px; } .modal-content { width: 95%; margin: 10% auto; padding: 20px; } .about-item, .exp-item, .test-item { width: 100%; } .footer-section { width: 100%; } }
+    </style>
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        function openAgendar() {
+            closeModal('civilModal'); closeModal('penalModal'); closeModal('transitoModal'); closeModal('cobranzaModal'); closeModal('escritosModal');
+            openModal('agendarModal');
+        }
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-gavel"></i> Bufete Jurídico Santiago Sebastian Criollo Pilco</h1>
+        <p>Servicios Legales Profesionales en Ecuador - Especialista en Derecho Civil, Penal, Tránsito, Cobranza y Mediación</p>
+        <div class="contacto">
+            <p><i class="fas fa-envelope"></i> Correo Electrónico: santiagocriollo55@gmail.com</p>
+            <p><i class="fas fa-phone"></i> Teléfono: 035015341 | <i class="fas fa-mobile-alt"></i> Celular: 0967381582</p>
+            <p><i class="fas fa-map-marker-alt"></i> Dirección Física: Provincia de Tungurahua, Cantón Píllaro, Av. Carlos Contreras-C.Primavera, a pocos metros del Hospital de Píllaro</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Justicia y Derechos a Tu Alcance</h1>
+        <p>Defendemos tus intereses con integridad, ética y experiencia en el derecho ecuatoriano.</p>
+        <div class="subtitulo">
+            <i class="fas fa-balance-scale"></i> Civil <i class="fas fa-balance-scale"></i> Penal <i class="fas fa-balance-scale"></i> Tránsito <i class="fas fa-balance-scale"></i> Cobranza
+        </div>
+        <img src="https://via.placeholder.com/300x400?text=Foto+Profesional+del+Abogado" alt="Foto del Abogado Santiago Criollo">
+    </section>
+
+    <section class="section" id="about">
+        <h2>Sobre Mí</h2>
+        <div class="about">
+            <div class="about-item">
+                <h3>Perfil Profesional</h3>
+                <p>Abogado titulado con más de 10 años de experiencia en el sistema judicial ecuatoriano. Especializado en derecho civil, penal y tránsito, comprometido con la justicia y la protección de derechos ciudadanos.</p>
+            </div>
+            <div class="about-item">
+                <h3>Misión y Valores</h3>
+                <p>Brindar asesoría jurídica ética, accesible y efectiva. Priorizamos la confidencialidad, la integridad y el respeto por la ley en cada caso.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <h2>Experiencia y Especialidades</h2>
+        <div class="experience">
+            <div class="exp-item">
+                <h3><i class="fas fa-graduation-cap"></i> Formación Académica</h3>
+                <p>Licenciado en Derecho por la Universidad de [Tu Universidad]. Especialización en Derecho Penal y Civil. Miembro del Colegio de Abogados de Tungurahua.</p>
+            </div>
+            <div class="exp-item">
+                <h3><i class="fas fa-briefcase"></i> Casos Destacados</h3>
+                <p>Más de 200 casos resueltos en derecho familiar, penal y tránsito. Incluye defensas exitosas en tribunales superiores y mediaciones extrajudiciales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="testimonials">
+        <h2>Testimonios de Clientes</h2>
+        <div class="testimonials">
+            <div class="test-item">
+                <p>"Profesional y confiable. Resolvió mi caso de divorcio con rapidez y justicia." - Ana M., Píllaro</p>
+            </div>
+            <div class="test-item">
+                <p>"Excelente asesoría en tránsito. Evitó multas innecesarias." - Carlos R., Ambato</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="areas">
+        <h2>Accede a Nuestras Áreas de Especialización</h2>
+        <p>Haz clic en un botón para explorar sub-opciones detalladas y servicios profesionales.</p>
+        <div class="area-btn" onclick="openModal('civilModal')"><i class="fas fa-home"></i><br>Área Civil<br>(Familiares, Escrituras, Herencias)</div>
+        <div class="area-btn" onclick="openModal('penalModal')"><i class="fas fa-shield-alt"></i><br>Área Penal<br>(Delitos y Defensa)</div>
+        <div class="area-btn" onclick="openModal('transitoModal')"><i class="fas fa-car"></i><br>Área de Tránsito<br>(Infracciones y Accidentes)</div>
+        <div class="area-btn" onclick="openModal('cobranzaModal')"><i class="fas fa-money-bill-wave"></i><br>Cobranza y Mediación<br>(Recuperación de Deudas)</div>
+        <div class="area-btn" onclick="openModal('escritosModal')"><i class="fas fa-file-contract"></i><br>Ejemplos de Escritos<br>(Minutas y Contratos)</div>
+        <div class="area-btn" onclick="openModal('agendarModal')"><i class="fas fa-calendar-check"></i><br>Agendar Consulta<br>(Cita Personalizada)</div>
+    </section>
+
+    <!-- Modales Mejorados (iguales que antes, pero con tono más formal) -->
+    <div id="civilModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('civilModal')">&times;</span>
+            <div class="modal-header"><i class="fas fa-home"></i> Área Civil</div>
+            <div class="modal-body">
+                <p class="intro">Asesoría jurídica especializada en asuntos civiles que afectan la vida cotidiana, garantizando protección legal en familia y propiedades conforme al Código Civil Ecuatoriano.</p>
+                <h4>Servicios Ofrecidos:</h4>
+                <ul class="services">
+                    <li><i class="fas fa-users"></i> <strong>Familiares:</strong> Divorcios, alimentos, curadurías. Resoluciones justas y eficientes.</li>
+                    <li><i class="fas fa-file-signature"></i> <strong>Escrituras y Herencias:</strong> Tramitación de compraventa, sucesiones y contratos civiles.</li>
+                </ul>
+                <div class="benefits">
+                    <h4>Beneficios:</h4>
+                    <p>Protección de derechos familiares, minimización de conflictos, y procesos eficientes.</p>
+                </div>
+                <p class="testimonial">"Excelente asesoría en mi divorcio. Resolvió todo con profesionalismo." - Cliente Anónimo</p>
+                <button class="agendar-btn" onclick="openAgendar()">Agendar Consulta</button> | <a href="mailto:santiagocriollo55@gmail.com?subject=Consulta Civil">Enviar Email Directo</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Repite para penalModal, transitoModal, cobranzaModal, escritosModal (estructuras similares) -->
+
+    <div id="agendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('agendarModal')">&times;</span>
+            <div class="modal-header"><i class="fas fa-calendar-check"></i> Agendar Consulta</div
